@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMS Gateway</string>
+    
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_whitelist">Whitelist</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="status_gateway_running">Gateway Running</string>
+    <string name="status_gateway_stopped">Gateway Stopped</string>
+    <string name="btn_start_gateway">Start Gateway</string>
+    <string name="btn_stop_gateway">Stop Gateway</string>
+    <string name="btn_test_server">Test Server</string>
+    <string name="btn_view_logs">View Logs</string>
+    <string name="stat_total_received">Total Received</string>
+    <string name="stat_total_forwarded">Forwarded</string>
+    <string name="stat_replies_sent">Replies Sent</string>
+    <string name="stat_failed_replies">Failed Replies</string>
+    <string name="stat_server_status">Server Status</string>
+    <string name="stat_last_incoming">Last Incoming</string>
+    <string name="stat_last_sync">Last Sync</string>
+    <string name="stat_avg_response_time">Avg Response Time</string>
+    <string name="server_url">Server URL</string>
+    <string name="whitelist_count">Whitelist Count</string>
+    <string name="service_state">Service State</string>
+
+    <!-- Whitelist -->
+    <string name="title_whitelist">Trusted Whitelist</string>
+    <string name="add_number">Add Phone Number</string>
+    <string name="edit_number">Edit Phone Number</string>
+    <string name="search_whitelist">Search contacts...</string>
+    <string name="hint_contact_name">Contact Name</string>
+    <string name="hint_phone_number">Phone Number (+E.164)</string>
+    <string name="import_contacts">Import Contacts</string>
+    <string name="export_whitelist">Export Whitelist</string>
+    <string name="empty_whitelist">No phone numbers in whitelist yet.\nTap + to add trusted senders.</string>
+
+    <!-- Settings -->
+    <string name="section_server_config">Server Configuration</string>
+    <string name="section_gateway_behavior">Gateway Behavior</string>
+    <string name="section_notifications_system">Notifications &amp; System</string>
+    <string name="section_maintenance_about">Maintenance &amp; About</string>
+
+    <string name="pref_server_url_title">Server Base URL</string>
+    <string name="pref_api_token_title">API Bearer Token</string>
+    <string name="pref_timeout_title">Request Timeout (sec)</string>
+    <string name="pref_retry_title">Retry Count</string>
+    <string name="pref_auto_start_title">Auto Start Gateway</string>
+    <string name="pref_boot_start_title">Start after Phone Reboot</string>
+    <string name="pref_sms_delay_title">SMS Send Delay (ms)</string>
+    <string name="pref_log_level_title">Logging Level</string>
+    <string name="battery_opt_title">Battery Optimization</string>
+    <string name="battery_opt_desc">Disable battery optimization to guarantee 24/7 background SMS processing while device is locked.</string>
+    <string name="btn_fix_battery">Disable Optimization</string>
+    
+    <string name="btn_export_logs">Export Logs</string>
+    <string name="btn_clear_logs">Clear Logs</string>
+    <string name="btn_reset_app">Reset Application</string>
+    <string name="btn_about">About SMS Gateway</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="nav_sandbox">Sandbox</string>
+    <string name="pref_allow_all_title">Allow All Incoming Numbers</string>
+    <string name="pref_allow_all_desc">Bypass whitelist check and forward SMS from any sender to your server</string>
+    <string name="pref_fallback_reply_title">Offline Fallback Reply</string>
+    <string name="pref_fallback_reply_hint">Auto-reply message when server is unreachable...</string>
+    <string name="pref_enable_fallback">Enable Offline Auto-Reply</string>
+    <string name="sandbox_title">SMS &amp; Webhook Simulator</string>
+    <string name="sandbox_subtitle">Simulate incoming SMS and test API endpoint responses live without sending SMS</string>
+    <string name="btn_run_simulation">Run Simulation</string>
+    <string name="btn_ping_server">Ping Server Endpoint</string>
+    <string name="log_detail_title">Log Inspector</string>
+    <string name="btn_copy_json">Copy Payload</string>
+    <string name="btn_retry_payload">Retry Forwarding</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_close">Close</string>
+    <string name="confirm_reset_title">Reset Application?</string>
+    <string name="confirm_reset_message">This action will clear all settings, whitelist contacts, and log history. This cannot be undone.</string>
+</resources>
