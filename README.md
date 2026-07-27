@@ -8,6 +8,22 @@
 [![Language](https://img.shields.io/badge/Language-Java%2017-orange.svg)](https://www.oracle.com/java/)
 [![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
+[![Download APK v1.0.0](https://img.shields.io/badge/📥%20Download-APK%20v1.0.0-success?style=for-the-badge&logo=android)](https://github.com/ELFAZ19/SMS_Gateway/raw/main/releases/sms-gateway-v1.0.0.apk)
+
+---
+
+## 📥 Direct APK Download
+
+Download the ready-to-install Android APK directly to your phone:
+
+👉 **[Download SMS Gateway v1.0.0 APK](https://github.com/ELFAZ19/SMS_Gateway/raw/main/releases/sms-gateway-v1.0.0.apk)** *(3.2 MB)*
+
+### 📱 Quick Phone Installation:
+1. Tap the download link above on your Android phone.
+2. Open the downloaded `sms-gateway-v1.0.0.apk`.
+3. If prompted, allow *"Install from Unknown Sources"* for your browser.
+4. Tap **Install** and launch **SMS Gateway**!
+
 ---
 
 ## 🌟 System Overview & Primary Use Cases
