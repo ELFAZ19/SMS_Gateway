@@ -1,5 +1,6 @@
 package com.elfaz19.smsgateway.fragments;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -39,12 +40,27 @@ public class SandboxFragment extends Fragment {
         return binding.getRoot();
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         gatewayRepository = new GatewayRepository(requireContext());
         prefs = PreferencesManager.getInstance(requireContext());
+
+        // Allow touch scrolling inside diagnostic console without parent NestedScrollView intercepting
+        if (binding.svSimConsole != null) {
+            binding.svSimConsole.setNestedScrollingEnabled(true);
+            binding.svSimConsole.setOnTouchListener((v, event) -> {
+                if (v != null && v.getParent() != null) {
+                    v.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return false;
+            });
+        }
+        if (binding.tvSimConsole != null) {
+            binding.tvSimConsole.setMovementMethod(new android.text.method.ScrollingMovementMethod());
+        }
 
         binding.btnRunSim.setOnClickListener(v -> runSimulation());
         binding.btnPingServer.setOnClickListener(v -> pingServer());
@@ -53,12 +69,19 @@ public class SandboxFragment extends Fragment {
     private void appendConsole(String line) {
         if (binding == null) return;
         AppExecutors.getInstance().mainThread().execute(() -> {
-            if (binding != null) {
+            if (binding != null && binding.tvSimConsole != null) {
                 String current = binding.tvSimConsole.getText().toString();
                 if (current.startsWith("//")) {
                     current = "";
                 }
                 binding.tvSimConsole.setText(current + line + "\n");
+                if (binding.svSimConsole != null) {
+                    binding.svSimConsole.post(() -> {
+                        if (binding != null && binding.svSimConsole != null) {
+                            binding.svSimConsole.fullScroll(View.FOCUS_DOWN);
+                        }
+                    });
+                }
             }
         });
     }

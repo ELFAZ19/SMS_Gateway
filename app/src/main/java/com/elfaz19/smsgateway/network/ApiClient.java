@@ -35,15 +35,23 @@ public class ApiClient {
         return sInstance;
     }
 
+    private String sanitizeUrl(String rawUrl) {
+        if (rawUrl == null || rawUrl.trim().isEmpty()) {
+            rawUrl = AppConstants.DEFAULT_BASE_URL;
+        }
+        rawUrl = rawUrl.trim();
+        if (!rawUrl.startsWith("http://") && !rawUrl.startsWith("https://")) {
+            rawUrl = "http://" + rawUrl;
+        }
+        if (!rawUrl.endsWith("/")) {
+            rawUrl = rawUrl + "/";
+        }
+        return rawUrl;
+    }
+
     private synchronized void initService(Context context) {
         PreferencesManager prefs = PreferencesManager.getInstance(context);
-        currentBaseUrl = prefs.getServerUrl();
-        if (currentBaseUrl == null || currentBaseUrl.trim().isEmpty()) {
-            currentBaseUrl = AppConstants.DEFAULT_BASE_URL;
-        }
-        if (!currentBaseUrl.endsWith("/")) {
-            currentBaseUrl = currentBaseUrl + "/";
-        }
+        currentBaseUrl = sanitizeUrl(prefs.getServerUrl());
 
         int timeoutSec = prefs.getTimeoutSec();
         if (timeoutSec <= 0) timeoutSec = AppConstants.DEFAULT_TIMEOUT_SECONDS;
@@ -80,8 +88,7 @@ public class ApiClient {
 
     public synchronized ApiService getApiService(Context context) {
         PreferencesManager prefs = PreferencesManager.getInstance(context);
-        String freshUrl = prefs.getServerUrl();
-        if (!freshUrl.endsWith("/")) freshUrl += "/";
+        String freshUrl = sanitizeUrl(prefs.getServerUrl());
 
         if (!freshUrl.equalsIgnoreCase(currentBaseUrl) || apiService == null) {
             initService(context);

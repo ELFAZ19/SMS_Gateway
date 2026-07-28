@@ -197,20 +197,25 @@
 
                 <!-- Console Output Container -->
                 <ScrollView
+                    android:id="@+id/sv_sim_console"
                     android:layout_width="match_parent"
-                    android:layout_height="180dp"
+                    android:layout_height="220dp"
                     android:layout_marginTop="12dp"
                     android:background="@color/code_bg"
-                    android:padding="12dp">
+                    android:padding="12dp"
+                    android:fillViewport="true"
+                    android:scrollbars="vertical">
 
                     <TextView
                         android:id="@+id/tv_sim_console"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="monospace"
+                        android:scrollbars="vertical"
                         android:text="// Tap 'Run Simulation' to test your SMS gateway forwarding endpoint live..."
                         android:textColor="@color/code_text"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        android:textIsSelectable="true" />
                 </ScrollView>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

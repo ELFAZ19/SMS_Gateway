@@ -40,124 +40,149 @@ public class PreferencesManager {
         return sInstance;
     }
 
+    private String getStringSafe(String key, String defValue) {
+        try {
+            String val = sharedPreferences.getString(key, defValue);
+            return val != null ? val : defValue;
+        } catch (Exception e) {
+            return defValue;
+        }
+    }
+
+    private boolean getBooleanSafe(String key, boolean defValue) {
+        try {
+            return sharedPreferences.getBoolean(key, defValue);
+        } catch (Exception e) {
+            return defValue;
+        }
+    }
+
+    private int getIntSafe(String key, int defValue) {
+        try {
+            return sharedPreferences.getInt(key, defValue);
+        } catch (Exception e) {
+            return defValue;
+        }
+    }
+
     // Base Server URL
     public String getServerUrl() {
-        return sharedPreferences.getString(AppConstants.PREF_KEY_SERVER_URL, AppConstants.DEFAULT_BASE_URL);
+        return getStringSafe(AppConstants.PREF_KEY_SERVER_URL, AppConstants.DEFAULT_BASE_URL);
     }
 
     public void setServerUrl(String url) {
-        sharedPreferences.edit().putString(AppConstants.PREF_KEY_SERVER_URL, url).apply();
+        try { sharedPreferences.edit().putString(AppConstants.PREF_KEY_SERVER_URL, url).apply(); } catch (Exception ignored) {}
     }
 
     // API Token
     public String getApiToken() {
-        return sharedPreferences.getString(AppConstants.PREF_KEY_API_TOKEN, "");
+        return getStringSafe(AppConstants.PREF_KEY_API_TOKEN, "");
     }
 
     public void setApiToken(String token) {
-        sharedPreferences.edit().putString(AppConstants.PREF_KEY_API_TOKEN, token).apply();
+        try { sharedPreferences.edit().putString(AppConstants.PREF_KEY_API_TOKEN, token).apply(); } catch (Exception ignored) {}
     }
 
     // Timeout (seconds)
     public int getTimeoutSec() {
-        return sharedPreferences.getInt(AppConstants.PREF_KEY_TIMEOUT_SEC, AppConstants.DEFAULT_TIMEOUT_SECONDS);
+        return getIntSafe(AppConstants.PREF_KEY_TIMEOUT_SEC, AppConstants.DEFAULT_TIMEOUT_SECONDS);
     }
 
     public void setTimeoutSec(int timeoutSec) {
-        sharedPreferences.edit().putInt(AppConstants.PREF_KEY_TIMEOUT_SEC, timeoutSec).apply();
+        try { sharedPreferences.edit().putInt(AppConstants.PREF_KEY_TIMEOUT_SEC, timeoutSec).apply(); } catch (Exception ignored) {}
     }
 
     // Retry Count
     public int getRetryCount() {
-        return sharedPreferences.getInt(AppConstants.PREF_KEY_RETRY_COUNT, AppConstants.DEFAULT_RETRY_COUNT);
+        return getIntSafe(AppConstants.PREF_KEY_RETRY_COUNT, AppConstants.DEFAULT_RETRY_COUNT);
     }
 
     public void setRetryCount(int count) {
-        sharedPreferences.edit().putInt(AppConstants.PREF_KEY_RETRY_COUNT, count).apply();
+        try { sharedPreferences.edit().putInt(AppConstants.PREF_KEY_RETRY_COUNT, count).apply(); } catch (Exception ignored) {}
     }
 
     // Auto Start Gateway
     public boolean isAutoStartEnabled() {
-        return sharedPreferences.getBoolean(AppConstants.PREF_KEY_AUTO_START, true);
+        return getBooleanSafe(AppConstants.PREF_KEY_AUTO_START, true);
     }
 
     public void setAutoStartEnabled(boolean enabled) {
-        sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_AUTO_START, enabled).apply();
+        try { sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_AUTO_START, enabled).apply(); } catch (Exception ignored) {}
     }
 
     // Start after Reboot
     public boolean isBootStartEnabled() {
-        return sharedPreferences.getBoolean(AppConstants.PREF_KEY_BOOT_START, true);
+        return getBooleanSafe(AppConstants.PREF_KEY_BOOT_START, true);
     }
 
     public void setBootStartEnabled(boolean enabled) {
-        sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_BOOT_START, enabled).apply();
+        try { sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_BOOT_START, enabled).apply(); } catch (Exception ignored) {}
     }
 
     // SMS Send Delay (ms)
     public int getSmsSendDelayMs() {
-        return sharedPreferences.getInt(AppConstants.PREF_KEY_SMS_DELAY_MS, AppConstants.DEFAULT_SMS_DELAY_MS);
+        return getIntSafe(AppConstants.PREF_KEY_SMS_DELAY_MS, AppConstants.DEFAULT_SMS_DELAY_MS);
     }
 
     public void setSmsSendDelayMs(int delayMs) {
-        sharedPreferences.edit().putInt(AppConstants.PREF_KEY_SMS_DELAY_MS, delayMs).apply();
+        try { sharedPreferences.edit().putInt(AppConstants.PREF_KEY_SMS_DELAY_MS, delayMs).apply(); } catch (Exception ignored) {}
     }
 
     // Logging Level
     public String getLogLevel() {
-        return sharedPreferences.getString(AppConstants.PREF_KEY_LOG_LEVEL, AppConstants.DEFAULT_LOG_LEVEL);
+        return getStringSafe(AppConstants.PREF_KEY_LOG_LEVEL, AppConstants.DEFAULT_LOG_LEVEL);
     }
 
     public void setLogLevel(String level) {
-        sharedPreferences.edit().putString(AppConstants.PREF_KEY_LOG_LEVEL, level).apply();
+        try { sharedPreferences.edit().putString(AppConstants.PREF_KEY_LOG_LEVEL, level).apply(); } catch (Exception ignored) {}
     }
 
     // Gateway Active State
     public boolean isGatewayRunning() {
-        return sharedPreferences.getBoolean(AppConstants.PREF_KEY_GATEWAY_RUNNING, false);
+        return getBooleanSafe(AppConstants.PREF_KEY_GATEWAY_RUNNING, false);
     }
 
     public void setGatewayRunning(boolean running) {
-        sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_GATEWAY_RUNNING, running).apply();
+        try { sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_GATEWAY_RUNNING, running).apply(); } catch (Exception ignored) {}
     }
 
     // Notification Options
     public boolean isNotificationEnabled() {
-        return sharedPreferences.getBoolean(AppConstants.PREF_KEY_NOTIF_ENABLED, true);
+        return getBooleanSafe(AppConstants.PREF_KEY_NOTIF_ENABLED, true);
     }
 
     public void setNotificationEnabled(boolean enabled) {
-        sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_NOTIF_ENABLED, enabled).apply();
+        try { sharedPreferences.edit().putBoolean(AppConstants.PREF_KEY_NOTIF_ENABLED, enabled).apply(); } catch (Exception ignored) {}
     }
 
     // Allow All Sender Numbers (Wildcard Mode)
     public boolean isAllowAllNumbers() {
-        return sharedPreferences.getBoolean("pref_allow_all_numbers", false);
+        return getBooleanSafe("pref_allow_all_numbers", false);
     }
 
     public void setAllowAllNumbers(boolean allowAll) {
-        sharedPreferences.edit().putBoolean("pref_allow_all_numbers", allowAll).apply();
+        try { sharedPreferences.edit().putBoolean("pref_allow_all_numbers", allowAll).apply(); } catch (Exception ignored) {}
     }
 
     // Offline Fallback Auto-Reply
     public boolean isOfflineReplyEnabled() {
-        return sharedPreferences.getBoolean("pref_offline_reply_enabled", false);
+        return getBooleanSafe("pref_offline_reply_enabled", false);
     }
 
     public void setOfflineReplyEnabled(boolean enabled) {
-        sharedPreferences.edit().putBoolean("pref_offline_reply_enabled", enabled).apply();
+        try { sharedPreferences.edit().putBoolean("pref_offline_reply_enabled", enabled).apply(); } catch (Exception ignored) {}
     }
 
     public String getOfflineFallbackReply() {
-        return sharedPreferences.getString("pref_offline_fallback_reply", "Service temporarily offline. We received your message.");
+        return getStringSafe("pref_offline_fallback_reply", "Service temporarily offline. We received your message.");
     }
 
     public void setOfflineFallbackReply(String reply) {
-        sharedPreferences.edit().putString("pref_offline_fallback_reply", reply).apply();
+        try { sharedPreferences.edit().putString("pref_offline_fallback_reply", reply).apply(); } catch (Exception ignored) {}
     }
 
     // Reset All Preferences
     public void resetAll() {
-        sharedPreferences.edit().clear().apply();
+        try { sharedPreferences.edit().clear().apply(); } catch (Exception ignored) {}
     }
 }
